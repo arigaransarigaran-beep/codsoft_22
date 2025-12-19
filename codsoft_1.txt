@@ -1,0 +1,28 @@
+#include <iostream>
+#include <cstdlib>  // for rand() and srand()
+#include <ctime>    // for time()
+
+using namespace std;
+
+int main() {
+    // Seed random number generator for different numbers each run
+    srand(time(0));
+    int secretNumber = 1 + rand() % 100;  // Random number 1-100
+    int guess;
+    
+    cout << "Guess the number (1-100): ";
+    cin >> guess;
+    
+    // Loop until correct guess
+    while (guess != secretNumber) {
+        if (guess < secretNumber) {
+            cout << "Too low! Try higher: ";
+        } else {
+            cout << "Too high! Try lower: ";
+        }
+        cin >> guess;
+    }
+    
+    cout << "Correct! The number was " << secretNumber << endl;
+    return 0;
+}
